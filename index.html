@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Home</title>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Pacifico&family=Roboto&family=Lobster&display=swap"
+    rel="stylesheet"
+  >
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background-color: black;
+      color: white;
+      font-family: "Roboto", sans-serif;
+    }
+
+    header {
+      position: relative;
+      display: flex;
+      align-items: center;
+      min-height: 100px;
+      padding: 0 20px;
+      background-color: black;
+    }
+
+    header img {
+      width: 90px;
+      height: 90px;
+      object-fit: cover;
+    }
+
+    header h2 {
+      margin: 0;
+      padding-left: 15px;
+      color: aqua;
+      font-family: "Pacifico", cursive;
+      font-size: 24px;
+      font-weight: normal;
+    }
+
+    nav {
+      position: absolute;
+      left: 50%;
+      display: flex;
+      gap: 24px;
+      transform: translateX(-50%);
+      font-family: "Pacifico", cursive;
+    }
+
+    nav a,
+    nav a:visited {
+      color: deeppink;
+      text-decoration: none;
+    }
+
+    nav a:hover {
+      color: white;
+    }
+
+    .menu-button {
+      display: none;
+      padding: 5px;
+      color: deeppink;
+      background: none;
+      border: none;
+      font-size: 32px;
+      cursor: pointer;
+    }
+
+    .hero {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      min-height: 350px;
+      background-color: black;
+    }
+
+    .hero > h1 {
+      width: 50%;
+      margin: 0;
+      padding-left: 35px;
+      color: #ff10f0;
+      text-align: left;
+      font-family: "Lobster", cursive;
+      font-size: 80px;
+      line-height: 1;
+    }
+
+    .hero-image {
+      position: relative;
+      width: 50%;
+      margin-left: auto;
+    }
+
+    .hero-image img {
+      display: block;
+      width: 100%;
+      height: 350px;
+      object-fit: cover;
+    }
+
+    .hero-image::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to left,
+        transparent 60%,
+        black 100%
+      );
+    }
+
+    main {
+      padding: 45px 20px 20px;
+    }
+
+    .page-title {
+      margin: 0 0 25px;
+      color: coral;
+      text-align: center;
+      font-family: "Lobster", cursive;
+      font-size: 42px;
+    }
+
+    .story {
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 0 20px;
+      color: aliceblue;
+      text-align: center;
+      font-size: 24px;
+      line-height: 1.6;
+    }
+
+    .story p {
+      margin: 0;
+    }
+
+    .gallery {
+      padding: 55px 20px 20px;
+      color: white;
+      text-align: center;
+    }
+
+    .gallery h2 {
+      margin: 0 0 25px;
+      color: coral;
+      font-family: "Lobster", cursive;
+      font-size: 36px;
+    }
+
+    .slider {
+      position: relative;
+      max-width: 700px;
+      height: 400px;
+      margin: 0 auto;
+    }
+
+    .slider img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    .slider button {
+      position: absolute;
+      top: 50%;
+      z-index: 2;
+      padding: 15px;
+      color: white;
+      background-color: rgba(0, 0, 0, 0.6);
+      border: none;
+      font-size: 24px;
+      cursor: pointer;
+      transform: translateY(-50%);
+    }
+
+    .previous {
+      left: 10px;
+    }
+
+    .next {
+      right: 10px;
+    }
+
+    .slider button:hover {
+      background-color: deeppink;
+    }
+
+    footer {
+      margin-top: 60px;
+      padding: 35px 20px;
+      color: white;
+      text-align: center;
+    }
+
+    footer h3 {
+      margin: 0 0 12px;
+      color: coral;
+      font-family: "Lobster", cursive;
+      font-size: 24px;
+    }
+
+    .footer-hours {
+      margin-bottom: 28px;
+    }
+
+    .footer-hours p {
+      margin: 7px 0;
+    }
+
+    .footer-socials a,
+    .footer-socials a:visited {
+      margin: 0 10px;
+      color: deeppink;
+      text-decoration: none;
+    }
+
+    .footer-socials a:hover {
+      color: white;
+    }
+
+    .copyright {
+      margin: 28px 0 0;
+      font-size: 14px;
+    }
+
+    @media (max-width: 768px) {
+      header {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        min-height: auto;
+        padding: 12px 15px;
+      }
+
+      header img {
+        width: 60px;
+        height: 60px;
+      }
+
+      header h2 {
+        flex: 1;
+        padding: 0 10px;
+        text-align: left;
+        font-size: 18px;
+      }
+
+      .menu-button {
+        display: block;
+      }
+
+      nav {
+        display: none;
+        position: static;
+        width: 100%;
+        margin-top: 15px;
+        transform: none;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        gap: 15px;
+        flex-wrap: wrap;
+      }
+
+      nav.open {
+        display: flex;
+      }
+
+      .hero {
+        flex-direction: column;
+        min-height: auto;
+      }
+
+      .hero > h1 {
+        width: 100%;
+        margin: 0;
+        padding: 30px 15px;
+        text-align: center;
+        font-size: 48px;
+      }
+
+      .hero-image {
+        width: 100%;
+      }
+
+      .hero-image img {
+        height: 250px;
+      }
+
+      main {
+        padding: 35px 15px 15px;
+      }
+
+      .page-title {
+        margin-bottom: 20px;
+        font-size: 36px;
+      }
+
+      .story {
+        padding: 0 5px;
+        font-size: 18px;
+        line-height: 1.6;
+      }
+
+      .gallery {
+        padding: 45px 0 15px;
+      }
+
+      .gallery h2 {
+        margin-bottom: 20px;
+        font-size: 32px;
+      }
+
+      .slider {
+        width: 100%;
+        height: 280px;
+      }
+
+      .slider button {
+        padding: 12px;
+        font-size: 20px;
+      }
+
+      footer {
+        margin-top: 45px;
+        padding: 25px 15px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <img
+      src="Screenshot 2026-06-13 185152.png"
+      alt="Didi's Halal Chinese logo"
+    >
+
+    <h2>Didi's Halal Chinese</h2>
+
+    <button
+      class="menu-button"
+      type="button"
+      onclick="toggleMenu()"
+      aria-label="Open or close navigation menu"
+    >
+      ☰
+    </button>
+
+    <nav id="main-nav">
+      <a href="index.html">Home</a>
+      <a href="Menu.html">Menu</a>
+      <a href="AboutSection.html">About</a>
+      <a href="Contact.html">Contact</a>
+      <a href="Cart.html">
+        Cart (<span id="cart-count">0</span>)
+      </a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Didi's Halal Chinese</h1>
+
+    <div class="hero-image">
+      <img src="hero.webp" alt="Halal Chinese food">
+    </div>
+  </section>
+
+  <main>
+    <h1 class="page-title">Home</h1>
+
+    <div class="story">
+      <p>
+        Welcome to Didi's Halal Chinese, where authentic Chinese flavors
+        meet halal ingredients. Located in Astoria, Queens, we are proud to
+        serve fresh, flavorful dishes in a welcoming environment for families,
+        friends, and customers of all backgrounds.
+      </p>
+    </div>
+
+    <section class="gallery">
+      <h2>Food Gallery</h2>
+
+      <div class="slider">
+        <button
+          class="previous"
+          type="button"
+          onclick="changeSlide(-1)"
+          aria-label="Previous image"
+        >
+          &#10094;
+        </button>
+
+        <img
+          id="gallery-image"
+          src="food1.jpg"
+          alt="Restaurant food"
+        >
+
+        <button
+          class="next"
+          type="button"
+          onclick="changeSlide(1)"
+          aria-label="Next image"
+        >
+          &#10095;
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-hours">
+      <h3>Business Hours</h3>
+      <p>Monday–Thursday: 11:00 AM–10:00 PM</p>
+      <p>Friday–Sunday: 11:00 AM–11:00 PM</p>
+    </div>
+
+    <div class="footer-socials">
+      <h3>Follow Us</h3>
+      <a href="#">Facebook</a>
+      <a href="#">Instagram</a>
+      <a href="#">TikTok</a>
+    </div>
+
+    <p class="copyright">
+      © 2026 Didi's Halal Chinese
+    </p>
+  </footer>
+
+  <script>
+    const images = [
+      "food1.jpg",
+      "food2.jpg",
+      "food3.jpg",
+      "food4.jpg",
+      "food5.jpg",
+      "food6.jpg"
+    ];
+
+    let currentSlide = 0;
+
+    function changeSlide(direction) {
+      currentSlide += direction;
+
+      if (currentSlide >= images.length) {
+        currentSlide = 0;
+      }
+
+      if (currentSlide < 0) {
+        currentSlide = images.length - 1;
+      }
+
+      document.getElementById("gallery-image").src =
+        images[currentSlide];
+    }
+
+    function updateCartCount() {
+      const cart = JSON.parse(localStorage.getItem("cart")) || [];
+      const cartCount = document.getElementById("cart-count");
+      let totalQuantity = 0;
+
+      cart.forEach(function(item) {
+        totalQuantity += item.quantity;
+      });
+
+      cartCount.textContent = totalQuantity;
+    }
+
+    function toggleMenu() {
+      const nav = document.getElementById("main-nav");
+      nav.classList.toggle("open");
+    }
+
+    updateCartCount();
+  </script>
+</body>
+</html>

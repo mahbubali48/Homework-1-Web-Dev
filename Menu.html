@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Menu</title>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Pacifico&family=Roboto&family=Lobster&display=swap"
+    rel="stylesheet"
+  >
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background-color: black;
+      color: white;
+      font-family: "Roboto", sans-serif;
+    }
+
+    header {
+      position: relative;
+      display: flex;
+      align-items: center;
+      min-height: 100px;
+      padding: 0 20px;
+      background-color: black;
+    }
+
+    header img {
+      width: 90px;
+      height: 90px;
+      object-fit: cover;
+    }
+
+    header h2 {
+      margin: 0;
+      padding-left: 15px;
+      color: aqua;
+      font-family: "Pacifico", cursive;
+      font-size: 24px;
+      font-weight: normal;
+    }
+
+    nav {
+      position: absolute;
+      left: 50%;
+      display: flex;
+      gap: 24px;
+      transform: translateX(-50%);
+      font-family: "Pacifico", cursive;
+    }
+
+    nav a,
+    nav a:visited {
+      color: deeppink;
+      text-decoration: none;
+    }
+
+    nav a:hover {
+      color: white;
+    }
+
+    .menu-button {
+      display: none;
+      padding: 5px;
+      color: deeppink;
+      background: none;
+      border: none;
+      font-size: 32px;
+      cursor: pointer;
+    }
+
+    .hero {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      min-height: 350px;
+      background-color: black;
+    }
+
+    .hero > h1 {
+      width: 50%;
+      margin: 0;
+      padding-left: 35px;
+      color: #ff10f0;
+      text-align: left;
+      font-family: "Lobster", cursive;
+      font-size: 80px;
+      line-height: 1;
+    }
+
+    .hero-image {
+      position: relative;
+      width: 50%;
+      margin-left: auto;
+    }
+
+    .hero-image img {
+      display: block;
+      width: 100%;
+      height: 350px;
+      object-fit: cover;
+    }
+
+    .hero-image::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to left,
+        transparent 60%,
+        black 100%
+      );
+    }
+
+    main {
+      padding: 45px 20px 20px;
+    }
+
+    .page-title {
+      margin: 0 0 35px;
+      color: coral;
+      text-align: center;
+      font-family: "Lobster", cursive;
+      font-size: 42px;
+    }
+
+    .menu {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .menu-category {
+      margin-bottom: 50px;
+    }
+
+    .menu-category:last-child {
+      margin-bottom: 0;
+    }
+
+    .menu-category h2 {
+      margin: 0 0 22px;
+      padding-bottom: 10px;
+      color: coral;
+      border-bottom: 1px solid deeppink;
+      font-family: "Lobster", cursive;
+      font-size: 32px;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 300px);
+      justify-content: center;
+      gap: 25px;
+    }
+
+    .menu-card {
+      display: flex;
+      flex-direction: column;
+      padding: 22px;
+      background-color: #111;
+      border: 1px solid deeppink;
+      border-radius: 12px;
+      text-align: center;
+    }
+
+    .menu-card h3 {
+      margin: 0 0 12px;
+      color: coral;
+      font-family: "Lobster", cursive;
+      font-size: 24px;
+    }
+
+    .menu-card p {
+      margin: 0 0 18px;
+      line-height: 1.5;
+    }
+
+    .menu-card span {
+      display: block;
+      margin-top: auto;
+      margin-bottom: 18px;
+      color: deeppink;
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    .add-cart-button {
+      display: block;
+      width: 100%;
+      margin-top: 0;
+      padding: 10px;
+      color: white;
+      background-color: deeppink;
+      border: none;
+      border-radius: 6px;
+      font-family: "Roboto", sans-serif;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .add-cart-button:hover {
+      color: black;
+      background-color: coral;
+    }
+
+    footer {
+      margin-top: 60px;
+      padding: 35px 20px;
+      color: white;
+      text-align: center;
+    }
+
+    footer h3 {
+      margin: 0 0 12px;
+      color: coral;
+      font-family: "Lobster", cursive;
+      font-size: 24px;
+    }
+
+    .footer-hours {
+      margin-bottom: 28px;
+    }
+
+    .footer-hours p {
+      margin: 7px 0;
+    }
+
+    .footer-socials a,
+    .footer-socials a:visited {
+      margin: 0 10px;
+      color: deeppink;
+      text-decoration: none;
+    }
+
+    .footer-socials a:hover {
+      color: white;
+    }
+
+    .copyright {
+      margin: 28px 0 0;
+      font-size: 14px;
+    }
+
+    @media (max-width: 768px) {
+      header {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        min-height: auto;
+        padding: 12px 15px;
+      }
+
+      header img {
+        width: 60px;
+        height: 60px;
+      }
+
+      header h2 {
+        flex: 1;
+        padding: 0 10px;
+        text-align: left;
+        font-size: 18px;
+      }
+
+      .menu-button {
+        display: block;
+      }
+
+      nav {
+        display: none;
+        position: static;
+        width: 100%;
+        margin-top: 15px;
+        transform: none;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        gap: 15px;
+        flex-wrap: wrap;
+      }
+
+      nav.open {
+        display: flex;
+      }
+
+      .hero {
+        flex-direction: column;
+        min-height: auto;
+      }
+
+      .hero > h1 {
+        width: 100%;
+        margin: 0;
+        padding: 30px 15px;
+        text-align: center;
+        font-size: 48px;
+      }
+
+      .hero-image {
+        width: 100%;
+      }
+
+      .hero-image img {
+        height: 250px;
+      }
+
+      main {
+        padding: 35px 15px 15px;
+      }
+
+      .page-title {
+        margin-bottom: 30px;
+        font-size: 36px;
+      }
+
+      .menu-category {
+        margin-bottom: 40px;
+      }
+
+      .menu-category h2 {
+        margin-bottom: 18px;
+        font-size: 28px;
+      }
+
+      .menu-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+
+      .menu-card {
+        width: 100%;
+        padding: 20px;
+      }
+
+      footer {
+        margin-top: 45px;
+        padding: 25px 15px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <img
+      src="Screenshot 2026-06-13 185152.png"
+      alt="Didi's Halal Chinese logo"
+    >
+
+    <h2>Didi's Halal Chinese</h2>
+
+    <button
+      class="menu-button"
+      type="button"
+      onclick="toggleMenu()"
+      aria-label="Open or close navigation menu"
+    >
+      ☰
+    </button>
+
+    <nav id="main-nav">
+      <a href="index.html">Home</a>
+      <a href="Menu.html">Menu</a>
+      <a href="AboutSection.html">About</a>
+      <a href="Contact.html">Contact</a>
+      <a href="Cart.html">
+        Cart (<span id="cart-count">0</span>)
+      </a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Didi's Halal Chinese</h1>
+
+    <div class="hero-image">
+      <img src="hero.webp" alt="Halal Chinese food">
+    </div>
+  </section>
+
+  <main>
+    <h1 class="page-title">Menu</h1>
+
+    <section class="menu">
+      <div class="menu-category">
+        <h2>Appetizers</h2>
+
+        <div class="menu-grid">
+          <div class="menu-card">
+            <h3>Egg Rolls</h3>
+
+            <p>
+              Crispy rolls filled with seasoned vegetables.
+            </p>
+
+            <span>$5.99</span>
+
+            <button
+              class="add-cart-button"
+              type="button"
+              onclick="addToCart('Egg Rolls', 5.99)"
+            >
+              Add to Cart
+            </button>
+          </div>
+
+          <div class="menu-card">
+            <h3>Wonton Soup</h3>
+
+            <p>
+              Savory broth filled with tender chicken wontons,
+              green onions, and fresh vegetables.
+            </p>
+
+            <span>$7.99</span>
+
+            <button
+              class="add-cart-button"
+              type="button"
+              onclick="addToCart('Wonton Soup', 7.99)"
+            >
+              Add to Cart
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-category">
+        <h2>Rice Dishes</h2>
+
+        <div class="menu-grid">
+          <div class="menu-card">
+            <h3>Chicken Fried Rice</h3>
+
+            <p>
+              Fried rice with chicken, vegetables, and savory sauce.
+            </p>
+
+            <span>$10.99</span>
+
+            <button
+              class="add-cart-button"
+              type="button"
+              onclick="addToCart('Chicken Fried Rice', 10.99)"
+            >
+              Add to Cart
+            </button>
+          </div>
+
+          <div class="menu-card">
+            <h3>Beef Fried Rice</h3>
+
+            <p>
+              Fried rice with tender beef and mixed vegetables.
+            </p>
+
+            <span>$11.99</span>
+
+            <button
+              class="add-cart-button"
+              type="button"
+              onclick="addToCart('Beef Fried Rice', 11.99)"
+            >
+              Add to Cart
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-category">
+        <h2>Noodle Dishes</h2>
+
+        <div class="menu-grid">
+          <div class="menu-card">
+            <h3>Chicken Lo Mein</h3>
+
+            <p>
+              Soft noodles tossed with chicken and vegetables.
+            </p>
+
+            <span>$11.99</span>
+
+            <button
+              class="add-cart-button"
+              type="button"
+              onclick="addToCart('Chicken Lo Mein', 11.99)"
+            >
+              Add to Cart
+            </button>
+          </div>
+
+          <div class="menu-card">
+            <h3>Beef Chow Mein</h3>
+
+            <p>
+              Stir-fried noodles with beef and fresh vegetables.
+            </p>
+
+            <span>$12.99</span>
+
+            <button
+              class="add-cart-button"
+              type="button"
+              onclick="addToCart('Beef Chow Mein', 12.99)"
+            >
+              Add to Cart
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-category">
+        <h2>Meat Dishes</h2>
+
+        <div class="menu-grid">
+          <div class="menu-card">
+            <h3>Sesame Chicken</h3>
+
+            <p>
+              Crispy chicken coated in a sweet sesame sauce.
+            </p>
+
+            <span>$13.99</span>
+
+            <button
+              class="add-cart-button"
+              type="button"
+              onclick="addToCart('Sesame Chicken', 13.99)"
+            >
+              Add to Cart
+            </button>
+          </div>
+
+          <div class="menu-card">
+            <h3>Black Pepper Beef</h3>
+
+            <p>
+              Tender beef stir-fried with bell peppers and onions
+              in a savory black pepper sauce.
+            </p>
+
+            <span>$14.99</span>
+
+            <button
+              class="add-cart-button"
+              type="button"
+              onclick="addToCart('Black Pepper Beef', 14.99)"
+            >
+              Add to Cart
+            </button>
+          </div>
+
+          <div class="menu-card">
+            <h3>Egg Foo Young</h3>
+
+            <p>
+              A Chinese-style omelet served with rich gravy.
+            </p>
+
+            <span>$11.99</span>
+
+            <button
+              class="add-cart-button"
+              type="button"
+              onclick="addToCart('Egg Foo Young', 11.99)"
+            >
+              Add to Cart
+            </button>
+          </div>
+
+          <div class="menu-card">
+            <h3>General Tso's Chicken</h3>
+
+            <p>
+              Crispy chicken coated in a sweet and spicy sauce.
+            </p>
+
+            <span>$13.99</span>
+
+            <button
+              class="add-cart-button"
+              type="button"
+              onclick="addToCart('General Tso\'s Chicken', 13.99)"
+            >
+              Add to Cart
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-hours">
+      <h3>Business Hours</h3>
+
+      <p>Monday–Thursday: 11:00 AM–10:00 PM</p>
+      <p>Friday–Sunday: 11:00 AM–11:00 PM</p>
+    </div>
+
+    <div class="footer-socials">
+      <h3>Follow Us</h3>
+
+      <a href="#">Facebook</a>
+      <a href="#">Instagram</a>
+      <a href="#">TikTok</a>
+    </div>
+
+    <p class="copyright">
+      © 2026 Didi's Halal Chinese
+    </p>
+  </footer>
+
+  <script>
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    function addToCart(name, price) {
+      const existingItem = cart.find(function(item) {
+        return item.name === name;
+      });
+
+      if (existingItem) {
+        existingItem.quantity += 1;
+      } else {
+        cart.push({
+          name: name,
+          price: price,
+          quantity: 1
+        });
+      }
+
+      localStorage.setItem("cart", JSON.stringify(cart));
+      updateCartCount();
+    }
+
+    function updateCartCount() {
+      const cartCount = document.getElementById("cart-count");
+      let totalQuantity = 0;
+
+      cart.forEach(function(item) {
+        totalQuantity += item.quantity;
+      });
+
+      cartCount.textContent = totalQuantity;
+    }
+
+    function toggleMenu() {
+      const nav = document.getElementById("main-nav");
+      nav.classList.toggle("open");
+    }
+
+    updateCartCount();
+  </script>
+</body>
+</html>
